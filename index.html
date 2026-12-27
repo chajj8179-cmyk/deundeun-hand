@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>든든한손 — 큰 글씨 무료 도움 앱</title>
+  <meta name="description" content="취약계층을 위한 무료 큰 글씨 도움 앱. 복지 혜택 찾기, 고지서 쉬운 말 풀이, 약·병원 체크, 무료 쉼터 찾기, 위기 때 바로 전화. 가입 없음·광고 없음·내 폰에만 저장.">
+  <meta name="theme-color" content="#0B4DA2">
+  <meta name="color-scheme" content="light">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="든든한손">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">본문으로 바로 가기</a>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-row">
+      <a class="brand" href="#/home" aria-label="든든한손 첫 화면으로">
+        <span class="brand-mark" aria-hidden="true">🤝</span>
+        <span class="brand-name">든든한손</span>
+      </a>
+      <button type="button" class="read-btn" id="btnRead" aria-pressed="false">
+        <span class="read-icon" aria-hidden="true">🔊</span>
+        <span class="read-label" id="readLabel">음성으로 듣기</span>
+      </button>
+    </div>
+    <div class="a11y-row" role="group" aria-label="보기 설정">
+      <button type="button" class="a11y-btn" id="btnFont1" aria-pressed="false">글씨 크게</button>
+      <button type="button" class="a11y-btn" id="btnFont2" aria-pressed="false">더 크게</button>
+      <button type="button" class="a11y-btn" id="btnHC" aria-pressed="false">고대비</button>
+    </div>
+    <div class="voice-bar" id="voiceBar" hidden>
+      <span id="voiceMsg">음성으로 읽고 있어요…</span>
+      <button type="button" class="voice-stop" id="btnVoiceStop">멈추기</button>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="site-foot" id="siteFoot">
+    <p>든든한손 v0.1 · 무료 · 가입 없음 · 광고 없음</p>
+    <p>이 앱은 안내만 해요. 신청·결제를 대신하지 않아요.</p>
+    <p>전화번호·기관은 2026년 12월 공식 누리집에서 확인했어요. 금액과 기준은 해마다 바뀔 수 있어요.</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="live" class="sr-only" aria-live="polite"></div>
+
+  <noscript>
+    <p style="padding:24px;font-size:20px;">이 앱을 쓰려면 휴대폰 브라우저에서 자바스크립트를 켜 주세요.</p>
+  </noscript>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

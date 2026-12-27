@@ -1,0 +1,27 @@
+{
+  "name": "든든한손 — 큰 글씨 무료 도움 앱",
+  "short_name": "든든한손",
+  "description": "취약계층을 위한 무료 큰 글씨 도움 앱. 복지 혜택 찾기, 고지서 쉬운 말 풀이, 약·병원 체크, 무료 쉼터 찾기, 위기 때 바로 전화. 가입 없음·광고 없음·내 폰에만 저장.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF8EC",
+  "theme_color": "#0B4DA2",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

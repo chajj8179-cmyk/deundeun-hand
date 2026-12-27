@@ -4,12 +4,22 @@
 > 큰 글씨 · 큰 버튼 · 쉬운 우리말 · 음성으로 듣기 · 가입 없음 · 광고 없음 · 서버 없음
 
 - 제작: 2026-12-27 (범호님 지시 `#56671·#56674`: "이 모든 걸 넣은 어플을 만들어 보는 건 어떨까?" / "일단 웹 앱부터.")
-- 상태: **로컬 완성 + 375px 모바일 스크린샷 검수 완료.** 외부 공개 배포는 **아직 하지 않음**(배포 전 범호님 확인 대기).
+- 상태: **v0.1 GitHub Pages(0원) 공개 배포 완료** — 2026-12-27 17:13 KST
+  - 라이브: **https://chajj8179-cmyk.github.io/deundeun-hand/**
+  - 저장소: https://github.com/chajj8179-cmyk/deundeun-hand (공개 · `main` 브랜치 `/` 루트 · HTTPS 강제)
 - 최예진님(`@choiyejin26`) 측에는 공유하지 않았습니다.
 
 ---
 
 ## 1. 바로 열어 보기
+
+**온라인(휴대폰·PC 어디서나, 0원 GitHub Pages):** https://chajj8179-cmyk.github.io/deundeun-hand/
+
+- 휴대폰 브라우저에서 열면 바로 쓸 수 있고, 브라우저 메뉴의 **"홈 화면에 추가"**로 앱처럼 설치됩니다(`manifest.json`).
+- https로 열리므로 `sw.js`가 오프라인 캐시를 켭니다(한 번 연 뒤 비행기모드에서도 열림).
+- `shots/`(스크린샷·검수 스크립트)는 개인 검수용이라 공개 저장소에는 올리지 않았습니다.
+
+**내 컴퓨터에서 로컬로 열기:**
 
 ```bash
 # 방법 A — 파일을 그냥 연다 (서버 없이 동작)
@@ -36,7 +46,7 @@ python3 -m http.server 8000
 | `manifest.json` | 홈 화면에 추가(설치형 PWA)용 매니페스트 |
 | `sw.js` | https 배포 시 오프라인에서도 열리게 하는 최소 서비스 워커(네트워크 우선 → 캐시) |
 | `icons/` | 앱 아이콘 192·512·apple-touch (PIL로 직접 생성) |
-| `shots/` | 375×812 모바일 스크린샷 + 검수 스크립트(`take_shots.py`, `audit.py`, `audit_states.py`) |
+| `shots/` | 375×812 모바일 스크린샷 + 검수 스크립트(`take_shots.py`, `audit.py`, `audit_states.py`, `verify_live.py`) — **로컬 전용, 공개 저장소에는 올리지 않음** |
 | `README.md` | 이 문서 |
 
 ## 3. 첫 화면 = 큰 카드 5개 (모두 96px 이상, 아이콘·제목·한 줄 설명)
@@ -154,15 +164,23 @@ python3 -m http.server 8000
 
 브라우저 설정에서 "사이트 데이터 삭제"를 하면 함께 지워집니다. 앱 안에 초기화 버튼은 두지 않았습니다(실수로 지우는 것을 막기 위해).
 
-## 8. 배포 준비 (아직 실행 안 함 — 범호님 확인 후)
+## 8. 배포 (2026-12-27 실행 완료 — GitHub Pages 0원)
 
-- 0원 정적 호스팅이면 그대로 올라갑니다: GitHub Pages / Cloudflare Pages / Netlify 등에 **폴더 전체**를 올리면 됩니다(서버·DB·환경변수 없음).
-- https로 열리면 `manifest.json`으로 "홈 화면에 추가"가 되고, `sw.js`가 오프라인 캐시를 켭니다.
-- 공개 배포 전 체크리스트:
-  1. 범호님 확인(공개 여부·앱 이름·문구).
-  2. 국내 회선에서 `kinfa.or.kr` 링크와 모든 `tel:` 번호 실제 통화 테스트.
-  3. 실제 안드로이드 크롬/삼성 인터넷에서 **음성 듣기**와 **클립보드 복사** 1회 확인.
-  4. 최신 기준(2027년) 반영이 필요하면 `data.js`의 `note`와 기간 문구만 고치면 됨.
+- 승인: 범호님 `2026-12-27 17:07 #56795` "🚀 GitHub Pages(0원)로 지금 바로 공개 배포하기 (추천)"
+- 저장소: https://github.com/chajj8179-cmyk/deundeun-hand (공개)
+- 배포 파일(저장소에 올라간 것): `index.html`, `style.css`, `app.js`, `data.js`, `manifest.json`, `sw.js`, `icons/` 3장, `README.md` — 10개 파일.
+- 제외한 것: `shots/`(375px 스크린샷·검수 스크립트) — `.git/info/exclude`에 넣어 실수로도 안 올라가게 했습니다. 개인정보·비밀값·계정 정보는 앱 파일 어디에도 없습니다(외부 요청은 네이버 지도 검색 링크 1곳뿐).
+- GitHub Pages 설정: Source `Deploy from a branch` → `main` / `/ (root)` → Enforce HTTPS 켜짐. 첫 빌드 커밋 `151498a`, 빌드 상태 `built`.
+- 라이브 검증(2026-12-27 17:14 KST):
+  - `https://chajj8179-cmyk.github.io/deundeun-hand/` **HTTP 200**.
+  - `index.html`·`style.css`·`data.js`·`app.js`·`manifest.json`·`sw.js`·아이콘 3장 모두 **HTTP 200 + 로컬 파일과 SHA-256 일치**.
+  - Playwright Chromium 375×812(모바일 UA)로 라이브 주소 열어: 콘솔 오류 0 · 실패 요청 0 · 6개 화면 가로 넘침 0 · 서비스 워커 등록·활성화(`scope: …/deundeun-hand/`) · 혜택 찾기 7개 결과 · 위기 화면 `tel:` 링크 16개.
+  - 375px 라이브 캡처: `shots/live/live-01-home-375.png`, `live-02-benefits-375.png`, `live-02-crisis-375.png` (글자 잘림·겹침 0).
+- 다시 배포하는 법: `work/deundeun-hand/`에서 파일을 고치고 `git add -A && git commit && git push` → GitHub Pages가 `main`을 1분 안쪽으로 다시 빌드합니다(0원).
+- 아직 사람이 해 볼 일(공개 뒤):
+  1. 국내 회선에서 `kinfa.or.kr` 링크와 모든 `tel:` 번호 실제 통화 테스트.
+  2. 실제 안드로이드 크롬/삼성 인터넷에서 **음성 듣기**와 **클립보드 복사** 1회 확인.
+  3. 최신 기준(2027년) 반영이 필요하면 `data.js`의 `note`와 기간 문구만 고치면 됨.
 
 ## 9. 다음 버전(v0.2) 후보
 
